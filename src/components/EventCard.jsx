@@ -1,6 +1,15 @@
 import './EventCard.css'
 
-function EventCard({ title, date, location, category, description }) {
+function EventCard({
+  id,
+  title,
+  date,
+  location,
+  category,
+  description,
+  isFavorite,
+  onToggleFavorite,
+}) {
   return (
     <article className="event-card">
       <div className="event-card__top">
@@ -13,9 +22,19 @@ function EventCard({ title, date, location, category, description }) {
           })}
         </time>
       </div>
-      <h3 className="event-card__title">{title}</h3>
+      <h3 className="event-card__title">
+        {title}
+        {isFavorite && <span className="event-card__star"> ★ В избранном</span>}
+      </h3>
       <p className="event-card__location">{location}</p>
       <p className="event-card__description">{description}</p>
+      <button
+        className={`event-card__favorite ${isFavorite ? 'event-card__favorite_active' : ''}`}
+        type="button"
+        onClick={() => onToggleFavorite(id)}
+      >
+        {isFavorite ? 'Убрать из избранного' : 'В избранное'}
+      </button>
     </article>
   )
 }
