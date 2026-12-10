@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import eventsData from './data/events'
 import EventList from './components/EventList'
+import EventForm from './components/EventForm'
+import Organizers from './components/Organizers'
 
 function App() {
   const [events, setEvents] = useState(eventsData)
@@ -14,6 +16,14 @@ function App() {
         event.id === id ? { ...event, isFavorite: !event.isFavorite } : event,
       ),
     )
+  }
+
+  const addEvent = (eventData) => {
+    setEvents((prevEvents) => {
+      const nextId = Math.max(...prevEvents.map((event) => event.id), 0) + 1
+      return [...prevEvents, { ...eventData, id: nextId, isFavorite: false }]
+    })
+    setFilter('all')
   }
 
   const filteredEvents = events.filter((event) => {
@@ -30,6 +40,11 @@ function App() {
           Показано: {filteredEvents.length} из {events.length}
         </p>
       </header>
+
+      <div className="page__tools">
+        <EventForm categories={categories} onAddEvent={addEvent} />
+        <Organizers />
+      </div>
 
       <div className="filters">
         <button
