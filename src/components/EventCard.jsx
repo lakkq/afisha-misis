@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import './EventCard.css'
 
 function EventCard({
@@ -23,7 +24,9 @@ function EventCard({
         </time>
       </div>
       <h3 className="event-card__title">
-        {title}
+        <Link className="event-card__title-link" to={`/events/${id}`}>
+          {title}
+        </Link>
         {isFavorite && <span className="event-card__star"> ★ В избранном</span>}
       </h3>
       <p className="event-card__location">{location}</p>

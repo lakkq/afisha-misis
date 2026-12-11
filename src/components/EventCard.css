@@ -83,3 +83,13 @@
   background: #f3e2c3;
   border-color: #d9c19a;
 }
+
+.event-card__title-link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.event-card__title-link:hover {
+  color: #7a4a1e;
+  text-decoration: underline;
+}
