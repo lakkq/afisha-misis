@@ -55,6 +55,7 @@ function EventDetails() {
         className={`event-card__favorite ${event.isFavorite ? 'event-card__favorite_active' : ''}`}
         type="button"
         onClick={() => toggleFavorite(event.id)}
+        aria-pressed={event.isFavorite}
       >
         {event.isFavorite ? 'Убрать из избранного' : 'В избранное'}
       </button>

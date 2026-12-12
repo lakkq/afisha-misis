@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react'
+import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import eventsData from '../data/events'
 
 export const FavoritesContext = createContext(null)
@@ -6,27 +6,33 @@ export const FavoritesContext = createContext(null)
 export function FavoritesProvider({ children }) {
   const [events, setEvents] = useState(eventsData)
 
-  const toggleFavorite = (id) => {
+  const toggleFavorite = useCallback((id) => {
     setEvents((prevEvents) =>
       prevEvents.map((event) =>
         event.id === id ? { ...event, isFavorite: !event.isFavorite } : event,
       ),
     )
-  }
+  }, [])
 
-  const addEvent = (eventData) => {
+  const addEvent = useCallback((eventData) => {
     setEvents((prevEvents) => {
       const nextId = Math.max(...prevEvents.map((event) => event.id), 0) + 1
       return [...prevEvents, { ...eventData, id: nextId, isFavorite: false }]
     })
-  }
+  }, [])
 
-  const favorites = events.filter((event) => event.isFavorite)
+  const favorites = useMemo(
+    () => events.filter((event) => event.isFavorite),
+    [events],
+  )
+
+  const value = useMemo(
+    () => ({ events, favorites, toggleFavorite, addEvent }),
+    [events, favorites, toggleFavorite, addEvent],
+  )
 
   return (
-    <FavoritesContext.Provider value={{ events, favorites, toggleFavorite, addEvent }}>
-      {children}
-    </FavoritesContext.Provider>
+    <FavoritesContext.Provider value={value}>{children}</FavoritesContext.Provider>
   )
 }
 
