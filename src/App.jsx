@@ -8,6 +8,9 @@ function App() {
   return (
     <FavoritesProvider>
       <div className="page">
+        <a className="skip-link" href="#main">
+          Перейти к содержимому
+        </a>
         <header className="site-header">
           <Link className="site-header__logo" to="/">
             Afisha
@@ -22,7 +25,7 @@ function App() {
           </nav>
         </header>
 
-        <main>
+        <main id="main">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/events/:id" element={<EventDetails />} />

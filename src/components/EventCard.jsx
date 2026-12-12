@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import { Link } from 'react-router-dom'
 import './EventCard.css'
 
@@ -35,6 +36,8 @@ function EventCard({
         className={`event-card__favorite ${isFavorite ? 'event-card__favorite_active' : ''}`}
         type="button"
         onClick={() => onToggleFavorite(id)}
+        aria-pressed={isFavorite}
+        aria-label={`${isFavorite ? 'Убрать из избранного' : 'В избранное'}: ${title}`}
       >
         {isFavorite ? 'Убрать из избранного' : 'В избранное'}
       </button>
@@ -42,4 +45,4 @@ function EventCard({
   )
 }
 
-export default EventCard
+export default memo(EventCard)

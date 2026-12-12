@@ -6,15 +6,13 @@ function EventList({ events, onToggleFavorite, emptyMessage = 'Нет мероп
   }
 
   return (
-    <div className="event-list">
+    <ul className="event-list">
       {events.map((event) => (
-        <EventCard
-          key={event.id}
-          {...event}
-          onToggleFavorite={onToggleFavorite}
-        />
+        <li key={event.id} className="event-list__item">
+          <EventCard {...event} onToggleFavorite={onToggleFavorite} />
+        </li>
       ))}
-    </div>
+    </ul>
   )
 }
 

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useFavorites } from '../context/FavoritesContext'
 import EventList from '../components/EventList'
 import EventForm from '../components/EventForm'
@@ -8,13 +8,18 @@ function Home() {
   const { events, toggleFavorite, addEvent } = useFavorites()
   const [filter, setFilter] = useState('all')
 
-  const categories = [...new Set(events.map((event) => event.category))]
+  const categories = useMemo(
+    () => [...new Set(events.map((event) => event.category))],
+    [events],
+  )
 
-  const filteredEvents = events.filter((event) => {
-    if (filter === 'all') return true
-    if (filter === 'favorites') return event.isFavorite
-    return event.category === filter
-  })
+  const filteredEvents = useMemo(() => {
+    return events.filter((event) => {
+      if (filter === 'all') return true
+      if (filter === 'favorites') return event.isFavorite
+      return event.category === filter
+    })
+  }, [events, filter])
 
   const handleAddEvent = (eventData) => {
     addEvent(eventData)
@@ -30,21 +35,23 @@ function Home() {
         </p>
       </header>
 
-      <div className="page__tools">
+      <section className="page__tools" aria-label="Добавление мероприятия и организаторы">
         <EventForm categories={categories} onAddEvent={handleAddEvent} />
         <Organizers />
-      </div>
+      </section>
 
-      <div className="filters">
+      <section className="filters" aria-label="Фильтры мероприятий">
         <button
           className={`filters__button ${filter === 'all' ? 'filters__button_active' : ''}`}
           onClick={() => setFilter('all')}
+          aria-pressed={filter === 'all'}
         >
           Все
         </button>
         <button
           className={`filters__button ${filter === 'favorites' ? 'filters__button_active' : ''}`}
           onClick={() => setFilter('favorites')}
+          aria-pressed={filter === 'favorites'}
         >
           Избранное
         </button>
@@ -53,11 +60,12 @@ function Home() {
             key={category}
             className={`filters__button ${filter === category ? 'filters__button_active' : ''}`}
             onClick={() => setFilter(category)}
+            aria-pressed={filter === category}
           >
             {category}
           </button>
         ))}
-      </div>
+      </section>
 
       <EventList
         events={filteredEvents}
