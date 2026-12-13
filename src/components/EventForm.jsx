@@ -1,5 +1,10 @@
 import { useState } from 'react'
-import './EventForm.css'
+import Button from '@mui/material/Button'
+import MenuItem from '@mui/material/MenuItem'
+import Paper from '@mui/material/Paper'
+import Stack from '@mui/material/Stack'
+import TextField from '@mui/material/TextField'
+import Typography from '@mui/material/Typography'
 
 const emptyForm = { title: '', date: '', location: '', category: 'Концерт' }
 
@@ -48,63 +53,66 @@ function EventForm({ categories, onAddEvent }) {
   }
 
   return (
-    <form className="event-form" onSubmit={handleSubmit} noValidate>
-      <h2 className="section-title">Добавить мероприятие</h2>
+    <Paper component="form" onSubmit={handleSubmit} noValidate sx={{ p: 2.5 }}>
+      <Typography variant="h2" component="h2" sx={{ mb: 2 }}>
+        Добавить мероприятие
+      </Typography>
 
-      <div className="event-form__field">
-        <label htmlFor="event-title">Название</label>
-        <input
+      <Stack spacing={2}>
+        <TextField
           id="event-title"
-          type="text"
+          label="Название"
           value={form.title}
           onChange={handleChange('title')}
           placeholder="Например, вечер настольных игр"
+          error={Boolean(errors.title)}
+          helperText={errors.title}
+          fullWidth
         />
-        {errors.title && <span className="event-form__error">{errors.title}</span>}
-      </div>
 
-      <div className="event-form__field">
-        <label htmlFor="event-date">Дата</label>
-        <input
+        <TextField
           id="event-date"
+          label="Дата"
           type="date"
           value={form.date}
           onChange={handleChange('date')}
+          error={Boolean(errors.date)}
+          helperText={errors.date}
+          slotProps={{ inputLabel: { shrink: true } }}
+          fullWidth
         />
-        {errors.date && <span className="event-form__error">{errors.date}</span>}
-      </div>
 
-      <div className="event-form__field">
-        <label htmlFor="event-location">Место</label>
-        <input
+        <TextField
           id="event-location"
-          type="text"
+          label="Место"
           value={form.location}
           onChange={handleChange('location')}
           placeholder="Город, площадка"
+          error={Boolean(errors.location)}
+          helperText={errors.location}
+          fullWidth
         />
-        {errors.location && <span className="event-form__error">{errors.location}</span>}
-      </div>
 
-      <div className="event-form__field">
-        <label htmlFor="event-category">Категория</label>
-        <select
+        <TextField
           id="event-category"
+          label="Категория"
           value={form.category}
           onChange={handleChange('category')}
+          select
+          fullWidth
         >
           {categories.map((category) => (
-            <option key={category} value={category}>
+            <MenuItem key={category} value={category}>
               {category}
-            </option>
+            </MenuItem>
           ))}
-        </select>
-      </div>
+        </TextField>
 
-      <button className="event-form__submit" type="submit">
-        Добавить мероприятие
-      </button>
-    </form>
+        <Button type="submit" variant="contained" size="large">
+          Добавить мероприятие
+        </Button>
+      </Stack>
+    </Paper>
   )
 }
 

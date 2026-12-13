@@ -1,20 +1,34 @@
+import Typography from '@mui/material/Typography'
 import { useFavorites } from '../context/FavoritesContext'
+import { useFavoriteToggle } from '../hooks/useFavoriteToggle'
 import EventList from '../components/EventList'
+import FavoriteConfirmDialog from '../components/FavoriteConfirmDialog'
 
 function Favorites() {
-  const { favorites, toggleFavorite } = useFavorites()
+  const { favorites } = useFavorites()
+  const { requestToggle, pendingEvent, confirmRemove, cancelRemove } = useFavoriteToggle()
 
   return (
     <>
-      <header className="page__header">
-        <h1 className="page__title">Избранные мероприятия</h1>
-        <p className="page__count">Сохранено: {favorites.length}</p>
+      <header>
+        <Typography variant="h1" component="h1" sx={{ mb: 0.5 }}>
+          Избранные мероприятия
+        </Typography>
+        <Typography color="text.secondary" sx={{ mb: 3 }}>
+          Сохранено: {favorites.length}
+        </Typography>
       </header>
 
       <EventList
         events={favorites}
-        onToggleFavorite={toggleFavorite}
+        onToggleFavorite={requestToggle}
         emptyMessage="Избранных пока нет"
+      />
+
+      <FavoriteConfirmDialog
+        event={pendingEvent}
+        onConfirm={confirmRemove}
+        onCancel={cancelRemove}
       />
     </>
   )
